@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f3ee" />
+  <title>SmartPark — Parking overview</title>
+  <link rel="stylesheet" href="/dashboard/styles.css" />
+  <script src="/dashboard/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/dashboard/" aria-label="SmartPark home"><span class="brand-icon">P<span class="brand-dot"></span></span><span>smartpark<span class="brand-period">.</span></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <div class="nav-active"><span class="nav-icon">▦</span> Overview</div>
+      <div class="side-bottom"><span class="signal"></span> Local prototype <span class="side-version">v0.1</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><span>SMART CITY SERVICES / PROTOTYPE</span><div class="status"><span class="status-dot" id="connection-dot"></span><span id="connection">Connecting…</span></div></header>
+      <div class="content">
+        <div class="heading-row"><div><div class="eyebrow">PARKING MANAGEMENT</div><h1>Parking overview<span class="period">.</span></h1><p class="subtitle">Real-time occupancy monitoring for your parking spaces.</p></div><div class="top-actions"><button id="refresh" class="secondary-button">↻ &nbsp; Refresh</button><span class="live-pill"><span></span> LIVE VIEW</span></div></div>
+
+        <section class="stats" aria-label="Parking statistics">
+          <div class="stat"><div class="stat-label">Total spaces <span>↗</span></div><div class="stat-value" id="stat-total">—</div><p>Monitored parking spaces</p></div>
+          <div class="stat"><div class="stat-label">Available <span class="mini-dot green"></span></div><div class="stat-value" id="stat-available">—</div><p>Ready for parking</p></div>
+          <div class="stat"><div class="stat-label">Occupied <span class="mini-dot amber"></span></div><div class="stat-value" id="stat-occupied">—</div><p>Currently in use</p></div>
+          <div class="stat"><div class="stat-label">Occupancy rate <span>↗</span></div><div class="stat-value" id="stat-rate">—</div><div class="progress-track"><div id="stat-progress" class="progress-fill"></div></div></div>
+        </section>
+
+        <div class="section-row"><div><div class="eyebrow">LIVE MONITORING</div><h2>Parking spaces</h2></div><span class="section-meta" id="last-updated">Awaiting first update</span></div>
+        <section class="lot-panel"><div class="lot-header"><span>LOT A <span class="light-divider">/</span> 3 SENSOR NODES</span><span class="lot-legend"><i class="legend-available"></i> Available <i class="legend-occupied"></i> Occupied</span></div><div id="space-grid" class="space-grid"><div class="loading-message">Loading parking spaces…</div></div><div class="lot-footer"><span>↑ &nbsp; ENTRY / EXIT</span><span>LIVE SENSOR DATA · HTTP</span></div></section>
+
+        <section class="bottom-grid"><div class="panel"><div class="panel-heading"><div><div class="eyebrow">RECENT CHANGES</div><h3>Activity log</h3></div><span class="subtle">Latest occupancy transitions</span></div><div id="activity-list" class="activity-list"><p class="empty">No changes recorded yet.</p></div></div><div class="panel guide"><div class="eyebrow">DEMO CONTROLS</div><h3>Test an occupancy update</h3><p>Toggle any parking space above to simulate a vehicle arriving or leaving. Changes are saved to SQLite and appear in the activity log.</p><div class="how-it-works"><span class="step">01</span> Select a parking space<br><span class="step">02</span> Toggle its occupancy<br><span class="step">03</span> See the dashboard update</div><div class="guide-foot">Auto-refreshes every 5 seconds</div></div></section>
+        <footer>SMARTPARK <span>·</span> IoT-Based Parking Monitoring System <span class="footer-right">CLASS PROJECT / DEMONSTRATION</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
