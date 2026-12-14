@@ -21,6 +21,8 @@ SmartPark connects ultrasonic parking sensors to an ESP32, sends occupancy updat
 Ultrasonic Sensors -> ESP32 Processing -> FastAPI Backend -> SQLite -> Frontend
 ```
 
+![SmartPark system architecture](docs/smartpark-architecture.svg)
+
 The ESP32 measures each parking space and sends only confirmed state changes:
 
 ```text
